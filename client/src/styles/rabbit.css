@@ -1,0 +1,218 @@
+.rabbit-container {
+    position: fixed;
+    bottom: 50px;
+    z-index: 50;
+}
+
+/* LEFT SIDE START */
+.rabbit-container.left {
+    left: -200px;
+    animation: rabbit-run-left 10s linear forwards;
+}
+
+@keyframes rabbit-run-left {
+    0% {
+        left: -200px;
+        transform: scaleX(1);
+    }
+
+    30% {
+        left: 40%;
+        transform: scaleX(1);
+    }
+
+    60% {
+        left: 40%;
+        transform: scaleX(1);
+    }
+
+    /* Wave */
+    65% {
+        left: 40%;
+        transform: scaleX(-1);
+    }
+
+    /* Turn */
+    100% {
+        left: -200px;
+        transform: scaleX(-1);
+    }
+
+    /* Run back */
+}
+
+/* RIGHT SIDE START */
+.rabbit-container.right {
+    right: -200px;
+    animation: rabbit-run-right 10s linear forwards;
+}
+
+@keyframes rabbit-run-right {
+    0% {
+        right: -200px;
+        transform: scaleX(-1);
+    }
+
+    /* Face left */
+    30% {
+        right: 40%;
+        transform: scaleX(-1);
+    }
+
+    60% {
+        right: 40%;
+        transform: scaleX(-1);
+    }
+
+    /* Wave */
+    65% {
+        right: 40%;
+        transform: scaleX(1);
+    }
+
+    /* Turn */
+    100% {
+        right: -200px;
+        transform: scaleX(1);
+    }
+
+    /* Run back */
+}
+
+/* The CSS Rabbit Wrapper */
+.css-rabbit {
+    position: relative;
+    width: 100px;
+    height: 80px;
+    animation: rabbit-hop 0.3s infinite alternate;
+}
+
+.rabbit-body {
+    width: 80px;
+    height: 50px;
+    background: white;
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.rabbit-head {
+    width: 40px;
+    height: 45px;
+    background: white;
+    border-radius: 40% 40% 30% 30%;
+    position: absolute;
+    top: -15px;
+    right: 10px;
+    z-index: 2;
+}
+
+.ear {
+    width: 12px;
+    height: 35px;
+    background: white;
+    border-radius: 50% 50% 0 0;
+    position: absolute;
+    top: -25px;
+    border: 1px solid #f0f0f0;
+}
+
+.ear.left {
+    left: 5px;
+    transform: rotate(-10deg);
+}
+
+.ear.right {
+    right: 5px;
+    transform: rotate(10deg);
+}
+
+.ear::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 25px;
+    background: pink;
+    bottom: 2px;
+    left: 3px;
+    border-radius: 50%;
+    opacity: 0.7;
+}
+
+.eye {
+    width: 5px;
+    height: 5px;
+    background: black;
+    border-radius: 50%;
+    position: absolute;
+    top: 15px;
+    right: 8px;
+}
+
+.tail {
+    width: 15px;
+    height: 15px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+}
+
+.rabbit-legs .leg {
+    width: 20px;
+    height: 15px;
+    background: white;
+    position: absolute;
+    bottom: -5px;
+    border-radius: 10px;
+}
+
+.leg.front {
+    right: 15px;
+}
+
+.leg.back {
+    left: 15px;
+}
+
+.rabbit-wave {
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    font-size: 30px;
+    opacity: 0;
+    animation: wave 1s linear 3.5s 2;
+    /* Starts after run-in */
+}
+
+@keyframes rabbit-hop {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(-10px) rotate(-2deg);
+    }
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+        opacity: 1;
+    }
+
+    25% {
+        transform: rotate(20deg);
+        opacity: 1;
+    }
+
+    75% {
+        transform: rotate(-20deg);
+        opacity: 1;
+    }
+}
